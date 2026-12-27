@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Programming — 50 MCQs (Bilingual EN / UZ)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #1f2937;
+      --border-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --error: #ef4444;
+      --error-bg: rgba(239, 68, 68, 0.12);
+      --error-border: rgba(239, 68, 68, 0.35);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stats-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .stat-correct { color: var(--success); }
+    .stat-wrong { color: var(--error); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-subtle);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    select, .seg-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    select {
+      max-width: 100%;
+    }
+
+    select:hover, .seg-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .summary-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .summary-card.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .summary-score {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .summary-text {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .q-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .peek-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .peek-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-title-en {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .q-title-uz {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .q-block {
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .opt-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .opt-en {
+      font-weight: 500;
+    }
+
+    .opt-uz {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explanation.is-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .explanation.is-wrong {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+    }
+
+    .exp-header {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .exp-header.ok { color: var(--success); }
+    .exp-header.bad { color: var(--error); }
+
+    .exp-lang-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .lang-tag {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px; }
+      .brand-sub { display: none; }
+      .q-card { padding: 18px 16px; }
+      .stats-pill { padding: 5px 10px; font-size: 12px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">C Programming — 50 MCQs</span>
+        <span class="brand-sub">Bilingual Study Mode • English & O‘zbekcha</span>
+      </div>
+
+      <div class="stats-pill" title="Results / Natijalar">
+        <span id="answeredCount">0/50</span>
+        <span>•</span>
+        <span class="stat-correct" id="correctCount">✓ 0</span>
+        <span class="stat-wrong" id="wrongCount">✕ 0</span>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme / Mavzu">🌙</button>
+        <button class="icon-btn" id="resetBtn" title="Reset / Qayta boshlash">↻ Reset</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="filter-group">
+          <button class="seg-btn active" data-lang="both">EN + UZ (Ikkalasi)</button>
+          <button class="seg-btn" data-lang="en">Only EN (Imtihon rejimi)</button>
+          <button class="seg-btn" data-lang="uz">Faqat UZ</button>
+        </div>
+
+        <div class="filter-group">
+          <button class="seg-btn active" data-filter="all">All (50)</button>
+          <button class="seg-btn" data-filter="unanswered">Unanswered</button>
+          <button class="seg-btn" data-filter="wrong">Wrong</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <select id="topicSelect" aria-label="Filter by section">
+          <option value="all">All Sections / Barcha bo‘limlar (50 questions)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <div class="summary-score" id="finalScore">0%</div>
+      <p class="summary-text" id="finalDetail">You answered 0 out of 50 correctly.</p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" id="retryWrongBtn">Retry Wrong / Xatolarni qayta ishlash</button>
+        <button class="icon-btn" id="resetAllFromSummary">Start Over / Noldan boshlash</button>
+      </div>
+    </section>
+
+    <div class="quiz-list" id="quizList"></div>
+  </main>
+
+  <script>
+    const questions = [
+  {
+    "id": 1,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "Who developed the C programming language in 1972 at Bell Laboratories?",
+    "qUz": "1972-yilda Bell laboratoriyalarida C dasturlash tilini kim ishlab chiqqan?",
+    "optsEn": [
+      "Bjarne Stroustrup",
+      "Dennis Ritchie",
+      "Ken Thompson",
+      "James Gosling"
+    ],
+    "optsUz": [
+      "Byarne Stroustrup",
+      "Dennis Ritchi",
+      "Ken Tompson",
+      "Jeyms Gosling"
+    ],
+    "answer": 1,
+    "expEn": "Dennis Ritchie created C in 1972 at AT&T Bell Labs to develop the UNIX operating system (Stroustrup created C++, Gosling created Java).",
+    "expUz": "Dennis Ritchi 1972-yilda AT&T Bell laboratoriyasida UNIX operatsion tizimini yozish uchun C tilini yaratgan (Stroustrup — C++, Gosling — Java muallifi)."
+  },
+  {
+    "id": 2,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "Which programming language is considered the direct predecessor of C?",
+    "qUz": "Qaysi dasturlash tili C tilining bevosita o‘tmishdoshi hisoblanadi?",
+    "optsEn": [
+      "COBOL",
+      "FORTRAN",
+      "B",
+      "Pascal"
+    ],
+    "optsUz": [
+      "COBOL",
+      "FORTRAN",
+      "B",
+      "Pascal"
+    ],
+    "answer": 2,
+    "expEn": "C evolved directly from the B programming language (written by Ken Thompson), which itself was derived from BCPL.",
+    "expUz": "C tili Ken Tompson yaratgan B dasturlash tilining bevosita davomi sifatida ishlab chiqilgan (B esa BCPL tiliga asoslangan)."
+  },
+  {
+    "id": 3,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "Which of the following is NOT a characteristic feature of the C language?",
+    "qUz": "Quyidagilardan qaysi biri C tiliga xos xususiyat emas?",
+    "optsEn": [
+      "Procedural and structured programming",
+      "Rich set of built-in operators",
+      "Automatic garbage collection",
+      "Portability across platforms"
+    ],
+    "optsUz": [
+      "Protsedurali va tuzilmali dasturlash",
+      "O‘rnatilgan operatorlarning boy to‘plami",
+      "Avtomatik xotirani tozalash (garbage collection)",
+      "Platformalararo ko‘chiriluvchanlik (portativlik)"
+    ],
+    "answer": 2,
+    "expEn": "C does NOT have automatic garbage collection; programmers manually allocate and free memory using malloc() and free().",
+    "expUz": "C tilida avtomatik xotira tozalash (garbage collection) mavjud emas; dasturchi xotirani malloc() va free() orqali qo‘lda boshqaradi."
+  },
+  {
+    "id": 4,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "Which section is mandatory in every standalone C program?",
+    "qUz": "Har bir mustaqil C dasturida qaysi qism majburiy hisoblanadi?",
+    "optsEn": [
+      "Documentation section",
+      "Global declaration section",
+      "main() function section",
+      "Subprogram section"
+    ],
+    "optsUz": [
+      "Hujjatlashtirish qismi",
+      "Global e’lonlar qismi",
+      "main() funksiyasi qismi",
+      "Yordamchi dasturlar (subprogrammalar) qismi"
+    ],
+    "answer": 2,
+    "expEn": "Program execution always begins at the main() function, making it the only strictly required section in every executable C program.",
+    "expUz": "Har qanday C dasturi aynan main() funksiyasidan ishga tushadi, shuning uchun u dasturdagi yagona majburiy qismdir."
+  },
+  {
+    "id": 5,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "What is the role of the preprocessor directive <code>#include &lt;stdio.h&gt;</code> in a C program?",
+    "qUz": "C dasturida <code>#include &lt;stdio.h&gt;</code> preprotsessor direktivasi qanday vazifani bajaradi?",
+    "optsEn": [
+      "It links the compiled object code with the operating system",
+      "It includes the standard input/output header file before compilation",
+      "It defines global constants for mathematical functions",
+      "It allocates dynamic memory for variables"
+    ],
+    "optsUz": [
+      "Kompilyatsiya qilingan obyekt kodini operatsion tizim bilan bog‘laydi",
+      "Kompilyatsiyadan oldin standart kiritish/chiqarish sarlavha faylini (header file) qo‘shadi",
+      "Matematik funksiyalar uchun global konstantalarni aniqlaydi",
+      "O‘zgaruvchilar uchun dinamik xotira ajratadi"
+    ],
+    "answer": 1,
+    "expEn": "Before compilation starts, the preprocessor pastes the contents of stdio.h (declarations for printf, scanf, etc.) into your source file.",
+    "expUz": "Kompilyatsiya boshlanishidan oldin preprotsessor stdio.h (printf, scanf kabi funksiyalar e’loni bor fayl) tarkibini dastur kodiga qo‘shadi."
+  },
+  {
+    "id": 6,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "What is the correct sequence of stages in creating and executing a C program?",
+    "qUz": "C dasturini yaratish va bajarish bosqichlarining to‘g‘ri ketma-ketligi qanday?",
+    "optsEn": [
+      "Editing -> Compiling -> Linking -> Executing",
+      "Compiling -> Editing -> Executing -> Linking",
+      "Linking -> Editing -> Compiling -> Executing",
+      "Executing -> Linking -> Compiling -> Editing"
+    ],
+    "optsUz": [
+      "Tahrirlash -> Kompilyatsiya qilish -> Bog‘lash (linking) -> Bajarish",
+      "Kompilyatsiya qilish -> Tahrirlash -> Bajarish -> Bog‘lash (linking)",
+      "Bog‘lash (linking) -> Tahrirlash -> Kompilyatsiya qilish -> Bajarish",
+      "Bajarish -> Bog‘lash (linking) -> Kompilyatsiya qilish -> Tahrirlash"
+    ],
+    "answer": 0,
+    "expEn": "First you write/edit source code (.c), compile it into object code (.o), link libraries to create an executable, and finally execute it.",
+    "expUz": "Avval kod yoziladi (.c), keyin mashina kodiga kompilyatsiya qilinadi (.o), kutubxonalar bilan bog‘lanadi (linking) va oxirida ishga tushiriladi."
+  },
+  {
+    "id": 7,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "Which file extension is typically generated after successful compilation (before linking) on Unix/Linux systems?",
+    "qUz": "Unix/Linux tizimlarida muvaffaqiyatli kompilyatsiyadan so‘ng (bog‘lash bosqichidan oldin) odatda qaysi kengaytmali fayl hosil bo‘ladi?",
+    "optsEn": [
+      ".c",
+      ".exe",
+      ".o",
+      ".h"
+    ],
+    "optsUz": [
+      ".c",
+      ".exe",
+      ".o",
+      ".h"
+    ],
+    "answer": 2,
+    "expEn": "The compiler translates a .c source file into an object file with the .o extension on Unix/Linux (or .obj on Windows) before the linker runs.",
+    "expUz": "Kompilyator .c manba faylini bog‘lash (linking) bosqichidan oldin Unix/Linux tizimlarida .o (Windows’da .obj) kengaytmali obyekt fayliga aylantiradi."
+  },
+  {
+    "id": 8,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "What symbol is used to terminate every executable statement in C?",
+    "qUz": "C tilida har bir bajariladigan buyruq (operator) oxirida qaysi belgi qo‘yiladi?",
+    "optsEn": [
+      "Colon (:)",
+      "Semicolon (;)",
+      "Comma (,)",
+      "Period (.)"
+    ],
+    "optsUz": [
+      "Ikki nuqta (:)",
+      "Nuqtali vergul (;)",
+      "Vergul (,)",
+      "Nuqta (.)"
+    ],
+    "answer": 1,
+    "expEn": "In C syntax, the semicolon (;) acts as a statement terminator so the compiler knows where one instruction ends.",
+    "expUz": "C sintaksisida nuqtali vergul (;) har bir buyruq (statement) tugaganini kompilyatorga bildirish uchun qo‘yiladi."
+  },
+  {
+    "id": 9,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "How are single-line comments written in standard C (C99 and later)?",
+    "qUz": "Standart C (C99 va undan keyingi versiyalar) tilida bir qatorli izohlar qanday yoziladi?",
+    "optsEn": [
+      "/* comment */",
+      "// comment",
+      "# comment",
+      "-- comment"
+    ],
+    "optsUz": [
+      "/* izoh */",
+      "// izoh",
+      "# izoh",
+      "-- izoh"
+    ],
+    "answer": 1,
+    "expEn": "Double slashes // start a single-line comment (introduced in C99), while /* ... */ is used for multi-line block comments.",
+    "expUz": "Ikki qiya chiziq // bir qatorli izoh boshlanishini bildiradi (C99 standartidan kiritilgan), /* ... */ esa ko‘p qatorli izohlar uchun ishlatiladi."
+  },
+  {
+    "id": 10,
+    "secEn": "Section 1: Overview, History & Execution",
+    "secUz": "1-bo‘lim: Kirish, tarix va dastur tuzilishi",
+    "qEn": "Which function is used to display formatted output on the standard output screen in C?",
+    "qUz": "C tilida standart chiqish ekraniga formatlangan ma’lumotlarni chiqarish uchun qaysi funksiya ishlatiladi?",
+    "optsEn": [
+      "scanf()",
+      "printf()",
+      "getch()",
+      "puts()"
+    ],
+    "optsUz": [
+      "scanf()",
+      "printf()",
+      "getch()",
+      "puts()"
+    ],
+    "answer": 1,
+    "expEn": "printf() prints formatted text using specifiers like %d, %f, and %s, whereas scanf() reads input from the user.",
+    "expUz": "printf() funksiyasi %d, %f, %s kabi format spetsifikatorlari yordamida ekranga ma’lumot chiqaradi; scanf() esa ma’lumot kiritish uchun ishlatiladi."
+  },
+  {
+    "id": 11,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which of the following is NOT part of the standard C character set?",
+    "qUz": "Quyidagilardan qaysi biri standart C belgi to‘plamiga kirmaydi?",
+    "optsEn": [
+      "Uppercase and lowercase letters (A-Z, a-z)",
+      "Digits (0-9)",
+      "Special characters (+, -, *, /, etc.)",
+      "Emoji symbols"
+    ],
+    "optsUz": [
+      "Katta va kichik harflar (A-Z, a-z)",
+      "Raqamlar (0-9)",
+      "Maxsus belgilar (+, -, *, /, va h.k.)",
+      "Emoji belgilari"
+    ],
+    "answer": 3,
+    "expEn": "The standard C source character set consists of English letters, digits 0–9, punctuation/special symbols, and whitespace—not emojis.",
+    "expUz": "Standart C alifbosi faqat lotin harflari, 0–9 raqamlari, maxsus belgilar va bo‘shliq belgilaridan iborat; emojilar unga kirmaydi."
+  },
+  {
+    "id": 12,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "What is the smallest individual unit in a C program called?",
+    "qUz": "C dasturidagi eng kichik alohida birlik nima deb ataladi?",
+    "optsEn": [
+      "Token",
+      "Identifier",
+      "Keyword",
+      "Literal"
+    ],
+    "optsUz": [
+      "Token (element)",
+      "Identifikator",
+      "Kalit so‘z",
+      "Literal (o‘zgarmas qiymat)"
+    ],
+    "answer": 0,
+    "expEn": "A token is the smallest meaningful unit recognized by the C compiler (keywords, identifiers, constants, strings, operators, and punctuation).",
+    "expUz": "Token — kompilyator taniydigan eng kichik leksik birlik (kalit so‘zlar, identifikatorlar, konstantalar, operatorlar va tinish belgilari)."
+  },
+  {
+    "id": 13,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "How many reserved keywords are defined in the ANSI C (C89) standard?",
+    "qUz": "ANSI C (C89) standartida nechta ajratilgan (rezervlangan) kalit so‘z belgilangan?",
+    "optsEn": [
+      "24",
+      "32",
+      "48",
+      "64"
+    ],
+    "optsUz": [
+      "24",
+      "32",
+      "48",
+      "64"
+    ],
+    "answer": 1,
+    "expEn": "The classic ANSI C (C89/C90) standard defines exactly 32 reserved keywords (such as int, if, else, while, return, struct).",
+    "expUz": "Klassik ANSI C (C89/C90) standartida aynan 32 ta zaxiralangan kalit so‘z mavjud (int, if, else, while, return, struct va b.)."
+  },
+  {
+    "id": 14,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which of the following is a valid C identifier?",
+    "qUz": "Quyidagilardan qaysi biri C tilida to‘g‘ri identifikator hisoblanadi?",
+    "optsEn": [
+      "2nd_value",
+      "total-amount",
+      "_studentMark1",
+      "float"
+    ],
+    "optsUz": [
+      "2nd_value",
+      "total-amount",
+      "_studentMark1",
+      "float"
+    ],
+    "answer": 2,
+    "expEn": "_studentMark1 is valid because it starts with an underscore and contains only letters, digits, and underscores (2nd_value starts with a digit, total-amount has a hyphen, float is a keyword).",
+    "expUz": "_studentMark1 to‘g‘ri, chunki pastki chiziqdan boshlangan; 2nd_value raqam bilan boshlangani, total-amount tire (-) ishlatgani, float esa kalit so‘z bo‘lgani uchun xato."
+  },
+  {
+    "id": 15,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which of the following is a valid C keyword?",
+    "qUz": "Quyidagilardan qaysi biri C tilida to‘g‘ri kalit so‘z hisoblanadi?",
+    "optsEn": [
+      "integer",
+      "volatile",
+      "string",
+      "boolean"
+    ],
+    "optsUz": [
+      "integer",
+      "volatile",
+      "string",
+      "boolean"
+    ],
+    "answer": 1,
+    "expEn": "volatile is one of the 32 standard ANSI C keywords. C uses int (not integer) and has no built-in string or boolean keywords in C89.",
+    "expUz": "volatile — ANSI C ning 32 ta kalit so‘zidan biri. C tilida integer emas int ishlatiladi, string va boolean esa C89 kalit so‘zlari emas."
+  },
+  {
+    "id": 16,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which escape sequence represents a newline character in C?",
+    "qUz": "C tilida yangi qatorga o‘tish belgisini ifodalovchi boshqaruv ketma-ketligi (escape sequence) qaysi?",
+    "optsEn": [
+      "\\t",
+      "\\n",
+      "\\r",
+      "\\0"
+    ],
+    "optsUz": [
+      "\\t",
+      "\\n",
+      "\\r",
+      "\\0"
+    ],
+    "answer": 1,
+    "expEn": "\\n moves the cursor to a new line (\\t is horizontal tab, \\r is carriage return, and \\0 is the null character).",
+    "expUz": "\\n kursorni yangi qatorga tushiradi (\\t — tabulyatsiya, \\r — qator boshiga qaytish, \\0 — null belgisi)."
+  },
+  {
+    "id": 17,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "How is a single character constant enclosed in C?",
+    "qUz": "C tilida bitta belgili konstanta qanday belgilar orasiga olinadi?",
+    "optsEn": [
+      "Double quotes (\" \")",
+      "Single quotes (' ')",
+      "Square brackets ([ ])",
+      "Curly braces ({ })"
+    ],
+    "optsUz": [
+      "Qo‘sh tirnoqlar (\" \")",
+      "Yakka tirnoqlar (' ')",
+      "To‘rtburchak qavslar ([ ])",
+      "Jingalak qavslar ({ })"
+    ],
+    "answer": 1,
+    "expEn": "A single character literal like 'A' uses single quotes (' '), whereas string literals like \"Hello\" use double quotes (\" \").",
+    "expUz": "Bitta belgili konstanta (masalan, 'A') yakka tirnoq (' ') ichida, satrlar (masalan, \"Hello\") esa qo‘sh tirnoq (\" \") ichida yoziladi."
+  },
+  {
+    "id": 18,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which character automatically terminates every string literal in C?",
+    "qUz": "C tilida har bir satrli literal (string literal) avtomatik ravishda qaysi belgi bilan tugatiladi?",
+    "optsEn": [
+      "\\n",
+      "\\0",
+      "\\t",
+      "EOF"
+    ],
+    "optsUz": [
+      "\\n",
+      "\\0",
+      "\\t",
+      "EOF"
+    ],
+    "answer": 1,
+    "expEn": "Every C string ends with the null terminator '\\0' (ASCII 0) so functions like printf() and strlen() know where the string stops.",
+    "expUz": "C tilida har bir satr oxiriga avtomatik ravishda '\\0' (null terminator) qo‘shiladi — bu satr qayerda tugashini belgilaydi."
+  },
+  {
+    "id": 19,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which keyword is used to declare a read-only variable whose value cannot be modified after initialization?",
+    "qUz": "Qiymati dastlabki qiymat berilgandan (initsializatsiyadan) so‘ng o‘zgartirib bo‘lmaydigan, faqat o‘qish mumkin bo‘lgan o‘zgaruvchini e’lon qilish uchun qaysi kalit so‘z ishlatiladi?",
+    "optsEn": [
+      "static",
+      "extern",
+      "const",
+      "register"
+    ],
+    "optsUz": [
+      "static",
+      "extern",
+      "const",
+      "register"
+    ],
+    "answer": 2,
+    "expEn": "Declaring a variable with const (e.g., const int MAX = 100;) prevents any subsequent modification to its value.",
+    "expUz": "const kalit so‘zi (masalan, const int MAX = 100;) o‘zgaruvchini o‘zgarmas (faqat o‘qish uchun) qiladi."
+  },
+  {
+    "id": 20,
+    "secEn": "Section 2: Character Set & C Tokens",
+    "secUz": "2-bo‘lim: Belgi to‘plami va C tokenlari",
+    "qEn": "Which of the following statements about C identifiers is TRUE?",
+    "qUz": "C tilidagi identifikatorlar haqida quyidagi fikrlardan qaysi biri TO‘G‘RI?",
+    "optsEn": [
+      "Identifiers are case-insensitive",
+      "Identifiers can contain spaces",
+      "Identifiers can start with a letter or an underscore (_)",
+      "Keywords can be used as identifiers"
+    ],
+    "optsUz": [
+      "Identifikatorlarda katta va kichik harflar farqlanmaydi",
+      "Identifikatorlar tarkibida bo‘sh joylar bo‘lishi mumkin",
+      "Identifikatorlar harf yoki pastki chiziq (_) belgisi bilan boshlanishi mumkin",
+      "Kalit so‘zlardan identifikator sifatida foydalanish mumkin"
+    ],
+    "answer": 2,
+    "expEn": "C identifiers are case-sensitive, cannot contain spaces or match keywords, and must start with a letter (A–Z, a–z) or underscore (_).",
+    "expUz": "C identifikatorlari katta-kichik harflarni farqlaydi, bo‘sh joy yoki kalit so‘z bo‘la olmaydi va faqat harf yoki pastki chiziq (_) bilan boshlanadi."
+  },
+  {
+    "id": 21,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What is the result of the arithmetic expression <code>17 % 5</code> in C?",
+    "qUz": "C tilida <code>17 % 5</code> arifmetik ifodasining natijasi qanday bo‘ladi?",
+    "optsEn": [
+      "3",
+      "2",
+      "3.4",
+      "1"
+    ],
+    "optsUz": [
+      "3",
+      "2",
+      "3.4",
+      "1"
+    ],
+    "answer": 1,
+    "expEn": "The modulus operator (%) returns the remainder of integer division: 17 divided by 5 is 3 with a remainder of 2.",
+    "expUz": "Qoldiqli bo‘lish operatori (%) bo‘lishdan qolgan qoldiqni qaytaradi: 17 ni 5 ga bo‘lganda 3 butun va 2 qoldiq qoladi."
+  },
+  {
+    "id": 22,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What is the value of the integer division expression <code>9 / 2</code> in C?",
+    "qUz": "C tilida <code>9 / 2</code> butun sonli bo‘lish ifodasining qiymati qanday bo‘ladi?",
+    "optsEn": [
+      "4.5",
+      "4",
+      "5",
+      "0"
+    ],
+    "optsUz": [
+      "4.5",
+      "4",
+      "5",
+      "0"
+    ],
+    "answer": 1,
+    "expEn": "When both operands are integers, C performs integer division and truncates (drops) the fractional part, yielding 4.",
+    "expUz": "Ikkala operand ham butun son (int) bo‘lsa, C kasr qismini tashlab yuboradi, shu sababli 9 / 2 natijasi 4 ga teng bo‘ladi."
+  },
+  {
+    "id": 23,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What does a relational expression evaluate to in C when the condition is true?",
+    "qUz": "C tilida shart bajarilganda (rost bo‘lganda), munosabat ifodasi (relational expression) qanday qiymatni qaytaradi?",
+    "optsEn": [
+      "1",
+      "0",
+      "-1",
+      "true"
+    ],
+    "optsUz": [
+      "1",
+      "0",
+      "-1",
+      "true"
+    ],
+    "answer": 0,
+    "expEn": "Relational operators (<, >, ==, !=, <=, >=) evaluate to the integer 1 when true and 0 when false.",
+    "expUz": "Munosabat operatorlari (<, >, ==, !=) shart rost bo‘lsa butun son 1 ni, yolg‘on bo‘lsa 0 ni qaytaradi."
+  },
+  {
+    "id": 24,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "Which logical operator returns true (1) only if BOTH operands are non-zero?",
+    "qUz": "Ikkala operand ham noldan farqli bo‘lgandagina rost (1) qiymatini qaytaradigan mantiqiy operator qaysi?",
+    "optsEn": [
+      "||",
+      "&&",
+      "!",
+      "^"
+    ],
+    "optsUz": [
+      "||",
+      "&&",
+      "!",
+      "^"
+    ],
+    "answer": 1,
+    "expEn": "&& is Logical AND (requires both sides to be true/non-zero), whereas || is Logical OR and ! is Logical NOT.",
+    "expUz": "&& — mantiqiy VA (AND) operatori bo‘lib, faqat ikkala tomon ham rost (noldan farqli) bo‘lganda 1 qaytaradi."
+  },
+  {
+    "id": 25,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What does the shorthand assignment expression <code>x += 5;</code> mean?",
+    "qUz": "<code>x += 5;</code> qisqartirilgan o‘zlashtirish ifodasi nimani anglatadi?",
+    "optsEn": [
+      "x = 5;",
+      "x = x + 5;",
+      "x = +5;",
+      "x == 5;"
+    ],
+    "optsUz": [
+      "x = 5;",
+      "x = x + 5;",
+      "x = +5;",
+      "x == 5;"
+    ],
+    "answer": 1,
+    "expEn": "+= is a compound assignment operator that adds the right-hand value to the variable and stores the result back in x.",
+    "expUz": "+= qo‘shib o‘zlashtirish operatori bo‘lib, x ning joriy qiymatiga 5 ni qo‘shib, natijani yana x ga yozadi (x = x + 5)."
+  },
+  {
+    "id": 26,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "Given <code>int a = 5, b;</code> what are the values of <code>a</code> and <code>b</code> after executing <code>b = a++;</code>?",
+    "qUz": "<code>int a = 5, b;</code> berilgan bo‘lsa, <code>b = a++;</code> amali bajarilgandan so‘ng <code>a</code> va <code>b</code> ning qiymatlari qanday bo‘ladi?",
+    "optsEn": [
+      "a = 6, b = 6",
+      "a = 6, b = 5",
+      "a = 5, b = 6",
+      "a = 5, b = 5"
+    ],
+    "optsUz": [
+      "a = 6, b = 6",
+      "a = 6, b = 5",
+      "a = 5, b = 6",
+      "a = 5, b = 5"
+    ],
+    "answer": 1,
+    "expEn": "Post-increment (a++) assigns the current value of a (5) to b FIRST, and THEN increments a to 6.",
+    "expUz": "Post-inkrement (a++) avval a ning joriy qiymatini (5) b ga o‘zlashtiradi, keyin esa a ni 1 ga oshirib 6 qiladi."
+  },
+  {
+    "id": 27,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "Which bitwise operator performs a left shift of bits?",
+    "qUz": "Bitlar ustida amallar bajaruvchi (bitwise) operatorlardan qaysi biri bitlarni chapga surishni amalga oshiradi?",
+    "optsEn": [
+      ">>",
+      "<<",
+      "&",
+      "~"
+    ],
+    "optsUz": [
+      ">>",
+      "<<",
+      "&",
+      "~"
+    ],
+    "answer": 1,
+    "expEn": "<< shifts bits to the left (effectively multiplying by 2 per shift), while >> shifts bits to the right.",
+    "expUz": "<< bitlarni chapga suradi (har bir surish sonni 2 ga ko‘paytirishga teng), >> esa bitlarni o‘ngga suradi."
+  },
+  {
+    "id": 28,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What is the result of the bitwise AND operation <code>6 & 3</code> (in binary: <code>110 & 011</code>)?",
+    "qUz": "<code>6 & 3</code> (ikkilik sanoq sistemasida: <code>110 & 011</code>) bitli AND (mantiqiy ko‘paytirish) amali natijasi nimaga teng?",
+    "optsEn": [
+      "7",
+      "2",
+      "5",
+      "0"
+    ],
+    "optsUz": [
+      "7",
+      "2",
+      "5",
+      "0"
+    ],
+    "answer": 1,
+    "expEn": "Comparing bit-by-bit: 110 & 011 = 010 in binary, which equals 2 in decimal.",
+    "expUz": "Har bir bitni alohida solishtirsak: 110 & 011 = 010 (ikkilikda), bu esa o‘nlik sanoq sistemasida 2 ga teng."
+  },
+  {
+    "id": 29,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "Which operator is the only ternary operator in C?",
+    "qUz": "C tilida yagona uch o‘rinli (ternary) operator qaysi?",
+    "optsEn": [
+      "::",
+      "? :",
+      "->",
+      "sizeof"
+    ],
+    "optsUz": [
+      "::",
+      "? :",
+      "->",
+      "sizeof"
+    ],
+    "answer": 1,
+    "expEn": "The conditional operator (condition ? expr1 : expr2) takes three operands, making it C's only ternary operator.",
+    "expUz": "Shart operatori (shart ? ifoda1 : ifoda2) uchta operand qabul qilgani uchun C tilidagi yagona uch o‘rinli (ternary) operatordir."
+  },
+  {
+    "id": 30,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What does the special operator <code>sizeof(int)</code> return on a standard 32-bit or 64-bit system?",
+    "qUz": "Standart 32-bitli yoki 64-bitli tizimda <code>sizeof(int)</code> maxsus operatori qanday qiymat qaytaradi?",
+    "optsEn": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "optsUz": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": 2,
+    "expEn": "On modern 32-bit and 64-bit architectures (ILP32 / LP64), a standard int occupies 4 bytes (32 bits) of memory.",
+    "expUz": "Zamonaviy 32-bitli va 64-bitli tizimlarda standart int turi xotirada 4 bayt (32 bit) joy egallaydi."
+  },
+  {
+    "id": 31,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "Which operator is used to separate multiple expressions in a single statement and evaluates from left to right?",
+    "qUz": "Bitta ifoda (statement) tarkibidagi bir nechta ifodalarni (expressions) ajratish uchun ishlatiladigan va chapdan o‘ngga qarab hisoblanadigan operator qaysi?",
+    "optsEn": [
+      "Semicolon (;)",
+      "Comma (,)",
+      "Colon (:)",
+      "Ampersand (&)"
+    ],
+    "optsUz": [
+      "Nuqta-vergul (;)",
+      "Vergul (,)",
+      "Ikki nuqta (:)",
+      "Ampersand (&)"
+    ],
+    "answer": 1,
+    "expEn": "The comma operator (,) evaluates expressions sequentially from left to right and returns the value of the rightmost expression.",
+    "expUz": "Vergul operatori (,) ifodalarni chapdan o‘ngga qarab ketma-ket hisoblaydi va eng o‘ngdagi ifoda qiymatini qaytaradi."
+  },
+  {
+    "id": 32,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What is the value of the arithmetic expression <code>10 + 20 * 3 / 6 - 2</code>?",
+    "qUz": "<code>10 + 20 * 3 / 6 - 2</code> arifmetik ifodasining qiymati nechaga teng?",
+    "optsEn": [
+      "13",
+      "18",
+      "28",
+      "15"
+    ],
+    "optsUz": [
+      "13",
+      "18",
+      "28",
+      "15"
+    ],
+    "answer": 1,
+    "expEn": "* and / have higher precedence than + and -, evaluating left-to-right: 20 * 3 = 60, 60 / 6 = 10, then 10 + 10 - 2 = 18.",
+    "expUz": "* va / amallari + va - dan ustun bo‘lib, chapdan o‘ngga bajariladi: 20 * 3 = 60, 60 / 6 = 10, so‘ng 10 + 10 - 2 = 18."
+  },
+  {
+    "id": 33,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "Which of the following operators has the HIGHEST precedence in C?",
+    "qUz": "C tilida quyidagi operatorlardan qaysi biri ENG YUQORI ustunlikka (precedence) ega?",
+    "optsEn": [
+      "Multiplication (*)",
+      "Addition (+)",
+      "Parentheses ()",
+      "Assignment (=)"
+    ],
+    "optsUz": [
+      "Ko‘paytirish (*)",
+      "Qo‘shish (+)",
+      "Qavslar ()",
+      "O‘zlashtirish (=)"
+    ],
+    "answer": 2,
+    "expEn": "Parentheses () sit at the very top of C's operator precedence table and are always evaluated first.",
+    "expUz": "Qavslar () C operatorlari ustunlik jadvalining eng yuqorisida turadi va har doim birinchi bo‘lib hisoblanadi."
+  },
+  {
+    "id": 34,
+    "secEn": "Section 3: Operators & Expression Evaluation",
+    "secUz": "3-bo‘lim: Operatorlar va ifodalarni hisoblash",
+    "qEn": "What is the associativity of assignment operators (<code>=</code>, <code>+=</code>, <code>-=</code>) in C?",
+    "qUz": "C tilida o‘zlashtirish operatorlari (<code>=</code>, <code>+=</code>, <code>-=</code>) qanday assotsiativlikka (birlashish tartibiga) ega?",
+    "optsEn": [
+      "Left to Right",
+      "Right to Left",
+      "Non-associative",
+      "Top to Bottom"
+    ],
+    "optsUz": [
+      "Chapdan o‘ngga",
+      "O‘ngdan chapga",
+      "Assotsiativ emas",
+      "Yuqoridan pastga"
+    ],
+    "answer": 1,
+    "expEn": "Assignment operators associate Right to Left so chained assignments like a = b = 10; assign 10 to b first, then b to a.",
+    "expUz": "O‘zlashtirish operatorlari o‘ngdan chapga ishlaydi — masalan, a = b = 10; ifodasida avval b = 10 bajariladi, keyin a = b."
+  },
+  {
+    "id": 35,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "What is the index of the first element in a C array?",
+    "qUz": "C tilidagi massivning birinchi elementi indeksi nechaga teng?",
+    "optsEn": [
+      "1",
+      "0",
+      "-1",
+      "Depends on data type"
+    ],
+    "optsUz": [
+      "1",
+      "0",
+      "-1",
+      "Ma’lumot turiga bog‘liq"
+    ],
+    "answer": 1,
+    "expEn": "C uses zero-based indexing, so the first element is at index 0 and the last element of an N-sized array is at index N - 1.",
+    "expUz": "C tilida indekslash 0 dan boshlanadi: birinchi element 0-indeksda, N o‘lchamli massivning oxirgi elementi esa N - 1 indeksda joylashadi."
+  },
+  {
+    "id": 36,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "How are elements of an array stored in computer memory?",
+    "qUz": "Massiv elementlari kompyuter xotirasida qanday saqlanadi?",
+    "optsEn": [
+      "Random non-adjacent locations",
+      "Contiguous (adjacent) memory locations",
+      "Linked list nodes",
+      "Reverse alphabetical order"
+    ],
+    "optsUz": [
+      "Tasodifiy, yonma-yon bo‘lmagan joylarda",
+      "Bir-biriga tutash (yonma-yon) xotira joylarida",
+      "Bog‘langan ro‘yxat (linked list) tugunlarida",
+      "Teskari alifbo tartibida"
+    ],
+    "answer": 1,
+    "expEn": "All elements of a C array are stored back-to-back in contiguous memory blocks, enabling fast O(1) index address calculation.",
+    "expUz": "C massivining barcha elementlari xotirada ketma-ket, bir-biriga tutash katakchalarda saqlanadi, bu esa istalgan elementga tezkor murojaatni ta’minlaydi."
+  },
+  {
+    "id": 37,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "Which of the following is the correct syntax to declare a 1D integer array of size 10?",
+    "qUz": "Quyidagilardan qaysi biri o‘lchami 10 ga teng bo‘lgan, butun sonlardan iborat bir o‘lchovli massivni e’lon qilishning to‘g‘ri sintaksisidir?",
+    "optsEn": [
+      "int arr(10);",
+      "int arr[10];",
+      "array int arr[10];",
+      "int [10]arr;"
+    ],
+    "optsUz": [
+      "int arr(10);",
+      "int arr[10];",
+      "array int arr[10];",
+      "int [10]arr;"
+    ],
+    "answer": 1,
+    "expEn": "In C, arrays are declared using square brackets after the variable name: data_type array_name[size];.",
+    "expUz": "C tilida massiv e’lon qilishda o‘lcham o‘zgaruvchi nomidan keyin kvadrat qavs ichida yoziladi: int arr[10];."
+  },
+  {
+    "id": 38,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "Given <code>int arr[5] = {10, 20};</code> what are the values of <code>arr[2]</code>, <code>arr[3]</code>, and <code>arr[4]</code>?",
+    "qUz": "<code>int arr[5] = {10, 20};</code> berilgan bo‘lsa, <code>arr[2]</code>, <code>arr[3]</code> va <code>arr[4]</code> elementlarining qiymatlari qanday bo‘ladi?",
+    "optsEn": [
+      "Garbage values",
+      "0, 0, 0",
+      "20, 20, 20",
+      "Compilation error"
+    ],
+    "optsUz": [
+      "Tasodifiy (chiqindi) qiymatlar",
+      "0, 0, 0",
+      "20, 20, 20",
+      "Kompilyatsiya xatosi"
+    ],
+    "answer": 1,
+    "expEn": "When an array is partially initialized, C automatically fills all remaining uninitialized elements with 0.",
+    "expUz": "Massiv qisman initsializatsiya qilinganda, qolgan ko‘rsatilmagan barcha elementlar avtomatik ravishda 0 qiymati bilan to‘ldiriladi."
+  },
+  {
+    "id": 39,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "If an integer takes 4 bytes and <code>int a[5];</code> starts at memory address 1000, what is the address of <code>a[3]</code>?",
+    "qUz": "Agar butun son (integer) 4 bayt joy egallasa va <code>int a[5];</code> massivi xotiraning 1000-manzilidan boshlansa, <code>a[3]</code> elementining manzili qanday bo‘ladi?",
+    "optsEn": [
+      "1003",
+      "1008",
+      "1012",
+      "1016"
+    ],
+    "optsUz": [
+      "1003",
+      "1008",
+      "1012",
+      "1016"
+    ],
+    "answer": 2,
+    "expEn": "Address = base_address + (index * element_size) = 1000 + (3 * 4) = 1012.",
+    "expUz": "Manzil = boshlang‘ich_manzil + (indeks * element_hajmi) = 1000 + (3 * 4) = 1012."
+  },
+  {
+    "id": 40,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "Which of the following correctly declares and initializes a 2D array with 2 rows and 3 columns?",
+    "qUz": "Quyidagilardan qaysi biri 2 ta qator va 3 ta ustundan iborat ikki o‘lchovli massivni to‘g‘ri e’lon qiladi va boshlang‘ich qiymatlar bilan ta’minlaydi?",
+    "optsEn": [
+      "int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};",
+      "int matrix[3][2] = {{1, 2, 3}, {4, 5, 6}};",
+      "int matrix(2,3) = {1, 2, 3, 4, 5, 6};",
+      "int matrix[2,3] = {1, 2, 3, 4, 5, 6};"
+    ],
+    "optsUz": [
+      "int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};",
+      "int matrix[3][2] = {{1, 2, 3}, {4, 5, 6}};",
+      "int matrix(2,3) = {1, 2, 3, 4, 5, 6};",
+      "int matrix[2,3] = {1, 2, 3, 4, 5, 6};"
+    ],
+    "answer": 0,
+    "expEn": "In C, 2D arrays use separate square brackets [rows][columns], so 2 rows and 3 columns is written as matrix[2][3].",
+    "expUz": "C tilida ikki o‘lchovli massiv [qator][ustun] ko‘rinishida alohida kvadrat qavslar bilan yoziladi: matrix[2][3]."
+  },
+  {
+    "id": 41,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "In what order are elements of a two-dimensional array stored in memory in C?",
+    "qUz": "C tilida ikki o‘lchovli massiv elementlari xotirada qanday tartibda saqlanadi?",
+    "optsEn": [
+      "Column-major order",
+      "Row-major order",
+      "Diagonal order",
+      "Random order"
+    ],
+    "optsUz": [
+      "Ustunlar bo‘yicha (Column-major order)",
+      "Qatorlar bo‘yicha (Row-major order)",
+      "Diagonallar bo‘yicha",
+      "Tasodifiy tartibda"
+    ],
+    "answer": 1,
+    "expEn": "C stores 2D arrays in row-major order: all elements of row 0 are stored first, followed by row 1, and so on.",
+    "expUz": "C tilida ikki o‘lchovli massivlar qatorlar bo‘yicha (row-major) saqlanadi: avval 0-qatorning barcha elementlari, keyin 1-qator va hokazo."
+  },
+  {
+    "id": 42,
+    "secEn": "Section 4: 1D & 2D Arrays",
+    "secUz": "4-bo‘lim: Bir va ikki o‘lchovli massivlar",
+    "qEn": "Which dimension can be omitted during the initialization of a 2D array in C?",
+    "qUz": "C tilida ikki o‘lchovli massivga boshlang‘ich qiymatlar berishda (initsializatsiya qilishda) qaysi o‘lchamni ko‘rsatmasdan qoldirish mumkin?",
+    "optsEn": [
+      "Both row and column sizes",
+      "Only the first dimension (number of rows)",
+      "Only the second dimension (number of columns)",
+      "Neither dimension can be omitted"
+    ],
+    "optsUz": [
+      "Ham qator, ham ustun o‘lchamlari",
+      "Faqat birinchi o‘lcham (qatorlar soni)",
+      "Faqat ikkinchi o‘lcham (ustunlar soni)",
+      "Hech qaysi o‘lchamni tushirib qoldirib bo‘lmaydi"
+    ],
+    "answer": 1,
+    "expEn": "You can write int a[][3] = {{1,2,3},{4,5,6}}; because the compiler needs the column width to calculate row offsets, while it can count the rows automatically.",
+    "expUz": "int a[][3] = {{1,2,3},{4,5,6}}; deb yozish mumkin: kompilyator har bir qator uzunligini bilishi uchun ustunlar soni shart, qatorlar sonini esa o‘zi sanab oladi."
+  },
+  {
+    "id": 43,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "What does a pointer variable store in C?",
+    "qUz": "C tilida ko‘rsatkich o‘zgaruvchisi (pointer variable) nimani saqlaydi?",
+    "optsEn": [
+      "The data value of another variable",
+      "The memory address of another variable",
+      "The data type name of a variable",
+      "The size of a variable in bytes"
+    ],
+    "optsUz": [
+      "Boshqa o‘zgaruvchining qiymatini",
+      "Boshqa o‘zgaruvchining xotira manzilini",
+      "O‘zgaruvchining ma’lumot turi nomini",
+      "O‘zgaruvchining baytlardagi hajmini"
+    ],
+    "answer": 1,
+    "expEn": "Instead of holding a direct value like 10 or 'A', a pointer stores the hexadecimal memory address where another variable lives.",
+    "expUz": "Ko‘rsatkich (pointer) oddiy qiymatni emas, balki boshqa o‘zgaruvchi joylashgan xotira manzilini (address) saqlaydi."
+  },
+  {
+    "id": 44,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "Which operator is known as the 'Address-of' operator in C?",
+    "qUz": "C tilida qaysi operator «manzilni olish» (Address-of) operatori deb ataladi?",
+    "optsEn": [
+      "*",
+      "&",
+      "->",
+      "%"
+    ],
+    "optsUz": [
+      "*",
+      "&",
+      "->",
+      "%"
+    ],
+    "answer": 1,
+    "expEn": "The unary & operator returns the memory address of a variable (for example, &x gives the address of x).",
+    "expUz": "Unar & (ampersand) operatori o‘zgaruvchining xotiradagi manzilini qaytaradi (masalan, &x — x ning manzili)."
+  },
+  {
+    "id": 45,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "Which operator is known as the 'Dereference' or 'Indirection' operator in C?",
+    "qUz": "C tilida qaysi operator «dereference» (qiymatga murojaat qilish) yoki «indirection» (bilvosita murojaat) operatori deb ataladi?",
+    "optsEn": [
+      "&",
+      "*",
+      "#",
+      "@"
+    ],
+    "optsUz": [
+      "&",
+      "*",
+      "#",
+      "@"
+    ],
+    "answer": 1,
+    "expEn": "Applying * to a pointer (e.g., *ptr) accesses or modifies the value stored at the memory address held by ptr.",
+    "expUz": "Ko‘rsatkich oldiga * qo‘yish (*ptr) o‘sha manzilda saqlanayotgan haqiqiy qiymatga murojaat qilish imkonini beradi."
+  },
+  {
+    "id": 46,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "Which of the following is the correct declaration of an integer pointer?",
+    "qUz": "Quyidagilardan qaysi biri butun sonli ko‘rsatkichning (integer pointer) to‘g‘ri e’lon qilinishidir?",
+    "optsEn": [
+      "int ptr;",
+      "int *ptr;",
+      "ptr *int;",
+      "pointer int ptr;"
+    ],
+    "optsUz": [
+      "int ptr;",
+      "int *ptr;",
+      "ptr *int;",
+      "pointer int ptr;"
+    ],
+    "answer": 1,
+    "expEn": "The asterisk (*) placed between the base type and identifier declares ptr as a pointer to an int: int *ptr;.",
+    "expUz": "Tur nomi va o‘zgaruvchi nomi orasiga yulduzcha (*) qo‘yish ptr ni int turiga ko‘rsatkich sifatida e’lon qiladi: int *ptr;."
+  },
+  {
+    "id": 47,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "How do you properly initialize a pointer <code>p</code> with the address of an integer variable <code>x</code>?",
+    "qUz": "<code>p</code> ko‘rsatkichini <code>x</code> butun sonli o‘zgaruvchisining manzili bilan qanday qilib to‘g‘ri boshlang‘ich qiymatga ega qilish (initialize) mumkin?",
+    "optsEn": [
+      "int *p = x;",
+      "int *p = &x;",
+      "int *p = *x;",
+      "int p = &x;"
+    ],
+    "optsUz": [
+      "int *p = x;",
+      "int *p = &x;",
+      "int *p = *x;",
+      "int p = &x;"
+    ],
+    "answer": 1,
+    "expEn": "p must be declared as a pointer (int *p) and assigned the address of x using &x: int *p = &x;.",
+    "expUz": "p ko‘rsatkich sifatida (int *p) e’lon qilinishi va unga &x orqali x ning manzili berilishi kerak: int *p = &x;."
+  },
+  {
+    "id": 48,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "What will be printed by: <code>int x = 25; int *p = &x; printf(\"%d\", *p);</code>?",
+    "qUz": "Quyidagi kod bajarilganda nima ekranga chiqariladi: <code>int x = 25; int *p = &x; printf(\"%d\", *p);</code>?",
+    "optsEn": [
+      "Memory address of x",
+      "25",
+      "0",
+      "Garbage value"
+    ],
+    "optsUz": [
+      "x ning xotira manzili",
+      "25",
+      "0",
+      "Tasodifiy qiymat (garbage value)"
+    ],
+    "answer": 1,
+    "expEn": "p holds the address of x, and *p dereferences that address to retrieve the value stored inside x, which is 25.",
+    "expUz": "p o‘zida x ning manzilini saqlaydi, *p esa o‘sha manzildagi qiymatni (25 ni) olib ekranga chiqaradi."
+  },
+  {
+    "id": 49,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "What is a pointer that is assigned the value <code>NULL</code> called?",
+    "qUz": "<code>NULL</code> qiymati berilgan ko‘rsatkich qanday nomlanadi?",
+    "optsEn": [
+      "Wild pointer",
+      "Dangling pointer",
+      "Null pointer",
+      "Void pointer"
+    ],
+    "optsUz": [
+      "Wild pointer (initsializatsiya qilinmagan ko‘rsatkich)",
+      "Dangling pointer (mavjud bo‘lmagan xotira maydoniga ishora qiluvchi ko‘rsatkich)",
+      "Null pointer (hech narsaga ishora qilmaydigan ko‘rsatkich)",
+      "Void pointer (turi aniqlanmagan ko‘rsatkich)"
+    ],
+    "answer": 2,
+    "expEn": "A pointer explicitly initialized to NULL points to nothing (address 0) and is safely known as a Null pointer.",
+    "expUz": "NULL qiymati berilgan ko‘rsatkich hech qanday xotira katakchasiga ishora qilmaydi va u Null pointer deb ataladi."
+  },
+  {
+    "id": 50,
+    "secEn": "Section 5: Understanding Pointers",
+    "secUz": "5-bo‘lim: Ko‘rsatkichlar (Pointers)",
+    "qEn": "How does the array name <code>arr</code> behave when used in pointer expressions for a 1D array?",
+    "qUz": "Bir o‘lchovli massiv uchun ko‘rsatkichli ifodalarda massiv nomi <code>arr</code> qanday vazifani bajaradi?",
+    "optsEn": [
+      "It acts as a constant pointer to the first element (&arr[0])",
+      "It stores the total number of elements in the array",
+      "It points to the last element of the array",
+      "It holds the sum of all array elements"
+    ],
+    "optsUz": [
+      "U birinchi elementga (&arr[0]) ishora qiluvchi o‘zgarmas ko‘rsatkich (constant pointer) vazifasini bajaradi",
+      "U massivdagi elementlarning umumiy sonini saqlaydi",
+      "U massivning oxirgi elementiga ishora qiladi",
+      "U massivdagi barcha elementlar yig‘indisini saqlaydi"
+    ],
+    "answer": 0,
+    "expEn": "In expressions, an array name decays to a constant pointer pointing to its base address (&arr[0]), so *arr equals arr[0].",
+    "expUz": "Ifodalarda massiv nomi arr avtomatik ravishda uning birinchi elementi manziliga (&arr[0]) teng o‘zgarmas ko‘rsatkich sifatida ishlaydi."
+  }
+];
+
+    const letters = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "sambhram_c_quiz_v2";
+    const THEME_KEY = "sambhram_c_theme";
+    const LANG_KEY = "sambhram_c_lang";
+
+    let userAnswers = {};
+    try {
+      userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      userAnswers = {};
+    }
+
+    let peekedQuestions = {};
+    let currentTopic = "all";
+    let currentFilter = "all";
+    let langMode = "both";
+    try {
+      langMode = localStorage.getItem(LANG_KEY) || "both";
+    } catch (e) {
+      langMode = "both";
+    }
+
+    const quizList = document.getElementById("quizList");
+    const topicSelect = document.getElementById("topicSelect");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const correctCountEl = document.getElementById("correctCount");
+    const wrongCountEl = document.getElementById("wrongCount");
+    const progressFill = document.getElementById("progressFill");
+    const summaryCard = document.getElementById("summaryCard");
+    const finalScoreEl = document.getElementById("finalScore");
+    const finalDetailEl = document.getElementById("finalDetail");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Populate Topics
+    const uniqueSections = [];
+    questions.forEach(function(q) {
+      if (!uniqueSections.some(function(s) { return s.en === q.secEn; })) {
+        uniqueSections.push({ en: q.secEn, uz: q.secUz });
+      }
+    });
+
+    uniqueSections.forEach(function(sec) {
+      const opt = document.createElement("option");
+      opt.value = sec.en;
+      opt.textContent = sec.en + " — " + sec.uz;
+      topicSelect.appendChild(opt);
+    });
+
+    // Theme Setup
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Sync Language Buttons
+    document.querySelectorAll("[data-lang]").forEach(function(btn) {
+      btn.classList.toggle("active", btn.dataset.lang === langMode);
+      btn.addEventListener("click", function() {
+        langMode = btn.dataset.lang;
+        try { localStorage.setItem(LANG_KEY, langMode); } catch (e) {}
+        peekedQuestions = {};
+        document.querySelectorAll("[data-lang]").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderQuiz();
+      });
+    });
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers)); } catch (e) {}
+    }
+
+    function updateStats() {
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach(function(q) {
+        if (userAnswers[q.id] !== undefined) {
+          answered++;
+          if (userAnswers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      answeredCountEl.textContent = answered + "/" + total;
+      correctCountEl.textContent = "✓ " + correct;
+      wrongCountEl.textContent = "✕ " + wrong;
+      progressFill.style.width = ((answered / total) * 100) + "%";
+
+      if (answered === total) {
+        const pct = Math.round((correct / total) * 100);
+        finalScoreEl.textContent = pct + "%";
+        finalDetailEl.textContent = "You answered " + correct + "/50 correctly (" + wrong + " wrong). • Siz 50 ta savoldan " + correct + " tasiga to‘g‘ri javob berdingiz.";
+        summaryCard.classList.add("visible");
+      } else {
+        summaryCard.classList.remove("visible");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+
+      const filtered = questions.filter(function(q) {
+        const matchTopic = currentTopic === "all" || q.secEn === currentTopic;
+        const ans = userAnswers[q.id];
+        if (!matchTopic) return false;
+        if (currentFilter === "unanswered") return ans === undefined;
+        if (currentFilter === "wrong") return ans !== undefined && ans !== q.answer;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        quizList.innerHTML = '<div class="empty-state">No questions in this filter. / Bu bo‘limda savollar yo‘q.</div>';
+        return;
+      }
+
+      filtered.forEach(function(q) {
+        const chosen = userAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.answer;
+        const isPeeked = !!peekedQuestions[q.id];
+
+        const showEn = langMode === "both" || langMode === "en" || isPeeked;
+        const showUz = langMode === "both" || langMode === "uz" || isPeeked;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = "q-" + q.id;
+
+        const badgeText = langMode === "uz" ? q.secUz : q.secEn;
+        const peekBtnHtml = langMode !== "both"
+          ? '<button class="peek-btn" data-peek="' + q.id + '">' + (isPeeked ? "Hide translation" : (langMode === "en" ? "🇺🇿 Tarjima" : "🇬🇧 English")) + '</button>'
+          : "";
+
+        let questionHtml = "";
+        if (showEn && showUz) {
+          questionHtml =
+            '<div class="q-block">' +
+              '<div class="q-title-en">' + q.id + '. ' + q.qEn + '</div>' +
+              '<div class="q-title-uz">' + q.qUz + '</div>' +
+            '</div>';
+        } else if (showEn) {
+          questionHtml = '<div class="q-block"><div class="q-title-en">' + q.id + '. ' + q.qEn + '</div></div>';
+        } else {
+          questionHtml = '<div class="q-block"><div class="q-title-en">' + q.id + '. ' + q.qUz + '</div></div>';
+        }
+
+        const optionsHtml = q.optsEn.map(function(optEnText, idx) {
+          const optUzText = q.optsUz[idx];
+          const safeEn = escapeHtml(optEnText);
+          const safeUz = escapeHtml(optUzText);
+          let cls = "option-btn";
+          if (isAnswered) {
+            if (idx === q.answer) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+            else cls += " dimmed";
+          }
+
+          let innerOpt = "";
+          if (showEn && showUz && optEnText !== optUzText) {
+            innerOpt =
+              '<span class="opt-content">' +
+                '<span class="opt-en">' + safeEn + '</span>' +
+                '<span class="opt-uz">' + safeUz + '</span>' +
+              '</span>';
+          } else {
+            innerOpt = '<span class="opt-en">' + (showEn ? safeEn : safeUz) + '</span>';
+          }
+
+          return (
+            '<button class="' + cls + '" data-qid="' + q.id + '" data-idx="' + idx + '" ' + (isAnswered ? "disabled" : "") + '>' +
+              '<span class="opt-letter">' + letters[idx] + '</span>' +
+              innerOpt +
+            '</button>'
+          );
+        }).join("");
+
+        let expHtml = "";
+        if (isAnswered) {
+          const safeAns = escapeHtml(q.optsEn[q.answer]);
+          const headerText = isCorrect
+            ? "✓ Correct! / To‘g‘ri javob!"
+            : "✕ Wrong. Correct answer / To‘g‘ri javob: " + letters[q.answer] + ") " + safeAns;
+
+          expHtml =
+            '<div class="explanation ' + (isCorrect ? "is-correct" : "is-wrong") + '">' +
+              '<div class="exp-header ' + (isCorrect ? "ok" : "bad") + '">' + headerText + '</div>' +
+              '<div class="exp-lang-row">' +
+                '<div class="exp-item"><span class="lang-tag">EN</span><span>' + escapeHtml(q.expEn) + '</span></div>' +
+                '<div class="exp-item"><span class="lang-tag">UZ</span><span>' + escapeHtml(q.expUz) + '</span></div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        card.innerHTML =
+          '<div class="q-header">' +
+            '<span class="q-badge">' + badgeText + '</span>' +
+            '<div class="q-header-right">' +
+              peekBtnHtml +
+              '<span class="q-num">#' + q.id + ' / 50</span>' +
+            '</div>' +
+          '</div>' +
+          questionHtml +
+          '<div class="options">' + optionsHtml + '</div>' +
+          expHtml;
+
+        quizList.appendChild(card);
+      });
+    }
+
+    // Event Delegation for Answer & Peek Buttons
+    quizList.addEventListener("click", function(e) {
+      const peekBtn = e.target.closest(".peek-btn");
+      if (peekBtn) {
+        const qid = Number(peekBtn.dataset.peek);
+        peekedQuestions[qid] = !peekedQuestions[qid];
+        renderQuiz();
+        return;
+      }
+
+      const btn = e.target.closest(".option-btn");
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.dataset.qid);
+      const idx = Number(btn.dataset.idx);
+
+      userAnswers[qid] = idx;
+      saveState();
+      updateStats();
+      renderQuiz();
+    });
+
+    // Topic Filter
+    topicSelect.addEventListener("change", function(e) {
+      currentTopic = e.target.value;
+      renderQuiz();
+    });
+
+    // Status Filter Buttons
+    document.querySelectorAll("[data-filter]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("[data-filter]").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderQuiz();
+      });
+    });
+
+    // Reset All
+    function resetAll() {
+      userAnswers = {};
+      peekedQuestions = {};
+      saveState();
+      currentFilter = "all";
+      document.querySelectorAll("[data-filter]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.filter === "all");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    document.getElementById("resetAllFromSummary").addEventListener("click", resetAll);
+
+    // Retry Wrong Answers Only
+    document.getElementById("retryWrongBtn").addEventListener("click", function() {
+      questions.forEach(function(q) {
+        if (userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.answer) {
+          delete userAnswers[q.id];
+        }
+      });
+      saveState();
+      currentFilter = "unanswered";
+      document.querySelectorAll("[data-filter]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.filter === "unanswered");
+      });
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>
